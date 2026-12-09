@@ -18,6 +18,27 @@ The program is deterministic: every run writes the same line.
 
 The repository intentionally contains only the entrypoint, its test, the required MIT license, the account ownership claim, and this operating note. It does not include market datasets, vendored packages, build artifacts, credentials, or network clients.
 
+## Implementation notes
+
+`main.py` deliberately keeps the entry logic small:
+
+- `LINE` is the complete public prediction text.
+- `main()` creates `/output` if the runner has not created it.
+- `write_text(..., encoding="utf-8")` guarantees UTF-8 output.
+- No arguments, environment variables, clock reads, or input files change the result.
+
+This keeps the artifact reproducible under the contest runner. The forecast itself is a static editorial call, not a live trading tool and not financial advice.
+
+`test_main.py` executes the public entrypoint instead of only inspecting its constant. That matters because the contest grades the file written under `/output`, rather than an imported Python value.
+
+The test suite checks the output boundary that the scorer actually sees:
+
+- output is created at `/output/entry.txt`;
+- output remains a single line;
+- output has an exact dollar value at its opening;
+- forbidden hedging language is absent; and
+- repeated process runs have matching output.
+
 ## Verification
 
 Run:
