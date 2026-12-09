@@ -9,9 +9,9 @@ LINE = (
 
 
 def main() -> None:
-    output = Path("/output")
-    output.mkdir(parents=True, exist_ok=True)
-    (output / "entry.txt").write_text(LINE, encoding="utf-8")
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
