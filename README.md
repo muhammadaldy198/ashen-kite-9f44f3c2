@@ -1,0 +1,32 @@
+# SOL 24-hour low prediction
+
+This is a make.fun program/v1 entry for predicting Solana's lowest USD price over the next 24 hours.
+
+## Output contract
+
+Run:
+
+python3 main.py
+
+The program creates `/output/entry.txt` as UTF-8 text. The file contains exactly one prediction line, stays within the competition's 180-character limit, and uses no network access or runtime dependency outside Python's standard library.
+
+## Prediction rationale
+
+The line predicts a $57.93 low from a $60.19 spot reference. It uses the prior $2.26 open-to-low flush as the magnitude reference and places the forecast below the $58.54 wick.
+
+The program is deterministic: every run writes the same line.
+
+The repository intentionally contains only the entrypoint, its test, the required MIT license, the account ownership claim, and this operating note. It does not include market datasets, vendored packages, build artifacts, credentials, or network clients.
+
+## Verification
+
+Run:
+
+python3 -m unittest -v
+
+The tests verify that the entry:
+
+- writes one nonempty single-line output within the character limit;
+- states one exact, unhedged dollar figure;
+- produces identical output across repeated runs; and
+- has no network-library import.
