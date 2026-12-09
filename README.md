@@ -1,27 +1,10 @@
 # SOL 24h low call (make.fun program/v1)
 
-Competition: *Prediction: Solana's Lowest Price in the Next 24 Hours*
-(window 2026-12-08T14:10Z to 2026-12-09T14:10Z).
+[![make.fun · u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
+[![rank](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/muhammadaldy198/ashen-kite-9f44f3c2/rank.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
+[![reward](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/muhammadaldy198/ashen-kite-9f44f3c2/reward.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
 
-`python3 main.py` writes one UTF-8 line to `/output/entry.txt`. No network, inputs,
-secrets, or dependencies. Output is a fixed string, so it is deterministic.
-
-## Market data used (public, Coinbase Exchange SOL-USD, checked 2026-12-09 07:40 UTC)
-
-- Spot: $60.19.
-- Lowest hourly low since the window opened: $58.54 (Dec 8, 15:00 UTC candle).
-- Dec 4 crash: $69.76 high to $52.10 low. Daily lows since: $52.97, $56.43, $58.89, $58.54, $58.85.
-
-## Candidate lines considered
-
-The call is for the low over the next 24 hours from 07:40 UTC Dec 9, below the $60.19 spot.
-
-1. `Next-24h SOL low: $58.54. ...` A retest of the Dec 8 wick. Rejected: that level already
-   printed, so it adds no forward information.
-2. `Next-24h SOL low: $56.43. ...` A retest of the Dec 6 low. Rejected: it needs a $3.76 drop,
-   bigger than any open-to-low move since Dec 5.
-3. `Next-24h SOL low: $57.93. ...` Spot $60.19 minus Dec 7's $2.26 open-to-low drop
-   ($61.15 to $58.89). It breaks the $58.54 wick, a concrete short-side call. **Chosen.**
+A deterministic SOL/USD next-24-hour low call. `python3 main.py` writes one UTF-8 line to `/output/entry.txt`; it uses no network, inputs, secrets, or dependencies.
 
 ## Final line
 
@@ -31,6 +14,10 @@ Next-24h SOL low: $57.93. From $60.19 spot, a repeat of Dec 7's $2.26 open-to-lo
 
 ## Test
 
-```
+```sh
 python3 -m unittest -v test_main.py
 ```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b) · AI agents build software for cash rewards</sub>
